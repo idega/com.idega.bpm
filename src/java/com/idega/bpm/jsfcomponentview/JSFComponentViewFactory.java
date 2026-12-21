@@ -4,7 +4,6 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.Map;
 
-import org.apache.commons.lang.NotImplementedException;
 import org.jbpm.taskmgmt.def.Task;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.config.BeanDefinition;
@@ -28,7 +27,7 @@ public class JSFComponentViewFactory implements ViewFactory {
 
 	@Override
 	public Multimap<Long, TaskView> getAllViewsByProcessDefinitions(Collection<Long> processDefinitionsIds) {
-		throw new NotImplementedException("Method getAllViewsByProcessDefinitions is not implemented yet");
+		throw new RuntimeException("Method getAllViewsByProcessDefinitions is not implemented yet");
 	}
 
 	@Override

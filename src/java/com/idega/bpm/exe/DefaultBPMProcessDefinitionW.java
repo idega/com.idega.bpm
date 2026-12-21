@@ -30,7 +30,6 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.idega.block.process.variables.Variable;
 import com.idega.bpm.BPMConstants;
-import com.idega.bpm.xformsview.XFormsView;
 import com.idega.core.accesscontrol.business.AccessController;
 import com.idega.core.business.DefaultSpringBean;
 import com.idega.core.localisation.business.ICLocaleBusiness;
@@ -94,7 +93,7 @@ public class DefaultBPMProcessDefinitionW extends DefaultSpringBean implements P
 
 				@SuppressWarnings("unchecked")
 				List<VariableAccess> variableAccesses = tiController.getVariableAccesses();
-				ArrayList<Variable> variables = new ArrayList<Variable>(variableAccesses.size());
+				ArrayList<Variable> variables = new ArrayList<>(variableAccesses.size());
 
 				for (VariableAccess variableAccess : variableAccesses) {
 					Variable variable = Variable.parseDefaultStringRepresentation(variableAccess.getVariableName());
@@ -122,7 +121,7 @@ public class DefaultBPMProcessDefinitionW extends DefaultSpringBean implements P
 
 				@SuppressWarnings("unchecked")
 				List<VariableAccess> variableAccesses = tiController.getVariableAccesses();
-				ArrayList<Variable> variables = new ArrayList<Variable>(variableAccesses.size());
+				ArrayList<Variable> variables = new ArrayList<>(variableAccesses.size());
 
 				for (VariableAccess variableAccess : variableAccesses) {
 					Variable variable = Variable.parseDefaultStringRepresentationWithAccess(variableAccess.getVariableName(), variableAccess.getAccess().toString());
@@ -148,7 +147,7 @@ public class DefaultBPMProcessDefinitionW extends DefaultSpringBean implements P
 		Map<String, String> parameters = viewSubmission.resolveParameters();
 		getLogger().info("Params " + parameters);
 
-		final Map<String, Object> variables = new HashMap<String, Object>();
+		final Map<String, Object> variables = new HashMap<>();
 
 		Long piId = null;
 		try {
@@ -216,12 +215,11 @@ public class DefaultBPMProcessDefinitionW extends DefaultSpringBean implements P
 
 					Long startTaskId = pd.getTaskMgmtDefinition().getStartTask().getId();
 
-					List<String> preferred = new ArrayList<String>();
-					preferred.add(XFormsView.VIEW_TYPE);
+					List<String> preferred = new ArrayList<>();
 					View view = getBpmFactory().getViewByTask(startTaskId, true, preferred);
 					view.takeView();
 
-					Map<String, String> parameters = new HashMap<String, String>();
+					Map<String, String> parameters = new HashMap<>();
 					parameters.put(ProcessConstants.START_PROCESS, ProcessConstants.START_PROCESS);
 					parameters.put(ProcessConstants.PROCESS_DEFINITION_ID, String.valueOf(processDefinitionId));
 					parameters.put(ProcessConstants.VIEW_ID, view.getViewId());
@@ -279,14 +277,11 @@ public class DefaultBPMProcessDefinitionW extends DefaultSpringBean implements P
 		context.getSession().flush();	//	if we are not flushing here, BPM data will be missing for the other nodes
 		getLogger().info("Variables were submitted");
 
-		//	Indexing variables
 		Long piId = null;
 		ProcessInstance pi = null;
 		try {
 			pi = ti.getProcessInstance();
 			piId = pi.getId();
-
-			getVariableInstanceQuerier().doIndexVariables(piId);
 		} catch (Exception e) {
 			getLogger().log(Level.WARNING, "Error indexing variables " + variables + " for task instance: " + ti + ", proc. inst. ID: " + piId, e);
 		}
@@ -331,8 +326,7 @@ public class DefaultBPMProcessDefinitionW extends DefaultSpringBean implements P
 
 			@Override
 			public String doInJbpm(JbpmContext context) throws JbpmException {
-				List<String> preferred = new ArrayList<String>(1);
-				preferred.add(XFormsView.VIEW_TYPE);
+				List<String> preferred = new ArrayList<>(1);
 
 				ProcessDefinition pd = getProcessDefinition(context);
 				if (pd == null) {

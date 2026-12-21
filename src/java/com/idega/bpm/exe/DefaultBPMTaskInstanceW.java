@@ -37,7 +37,6 @@ import org.springframework.transaction.annotation.Transactional;
 import com.idega.block.process.variables.Variable;
 import com.idega.bpm.BPMConstants;
 import com.idega.bpm.security.TaskPermissionManager;
-import com.idega.bpm.xformsview.XFormsView;
 import com.idega.builder.bean.AdvancedProperty;
 import com.idega.business.IBOLookup;
 import com.idega.business.IBOLookupException;
@@ -468,7 +467,7 @@ public class DefaultBPMTaskInstanceW extends DefaultSpringBean implements TaskIn
 
 	@Override
 	public View loadView() {
-		return loadView(true, XFormsView.VIEW_TYPE);
+		return loadView(true, null);
 	}
 
 	@Override
@@ -487,7 +486,9 @@ public class DefaultBPMTaskInstanceW extends DefaultSpringBean implements TaskIn
 					TaskInstance taskInstance = getTaskInstance(context);
 
 					List<String> preferred = new ArrayList<>(1);
-					preferred.add(XFormsView.VIEW_TYPE);
+					if (!StringUtil.isEmpty(viewType)) {
+						preferred.add(viewType);
+					}
 
 					View view = null;
 
@@ -574,7 +575,7 @@ public class DefaultBPMTaskInstanceW extends DefaultSpringBean implements TaskIn
 
 	@Override
 	public View getView() {
-		return loadView(false, XFormsView.VIEW_TYPE);
+		return loadView(false, null);
 	}
 
 	@Override
